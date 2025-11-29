@@ -87,7 +87,7 @@ export function Header() {
 
   return (
     <nav
-      className={`fixed top-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ease-out
+      className={`fixed top-12 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ease-out
         ${isScrolled
           ? "py-3"
           : "py-4"
