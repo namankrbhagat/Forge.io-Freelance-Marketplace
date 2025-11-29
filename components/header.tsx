@@ -2,9 +2,11 @@
 
 import type React from "react"
 import { useState, useEffect } from "react"
-import { Zap } from "lucide-react"
+import { Zap, Menu } from "lucide-react"
 import { AnimeNavBar } from "@/components/ui/anime-navbar"
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
+import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { Button } from "@/components/ui/button"
 
 const AnimatedNavLink = ({ href, children, isActive }: { href: string; children: React.ReactNode; isActive?: boolean }) => {
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -32,6 +34,7 @@ const AnimatedNavLink = ({ href, children, isActive }: { href: string; children:
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState("")
+  const [isOpen, setIsOpen] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -71,6 +74,16 @@ export function Header() {
     { label: "Testimonials", href: "#testimonials" },
     { label: "Pricing", href: "#pricing" },
   ]
+
+  const handleMobileNavClick = (href: string) => {
+    setIsOpen(false)
+    const element = document.querySelector(href)
+    if (element) {
+      setTimeout(() => {
+        element.scrollIntoView({ behavior: "smooth" })
+      }, 300)
+    }
+  }
 
   return (
     <nav
@@ -129,6 +142,55 @@ export function Header() {
               Sign Up
             </button>
           </div>
+        </div>
+
+        {/* Mobile Menu Trigger */}
+        <div className="md:hidden">
+          <Sheet open={isOpen} onOpenChange={setIsOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full">
+                <Menu className="h-6 w-6" />
+                <span className="sr-only">Toggle menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+              <SheetHeader>
+                <SheetTitle className="flex items-center gap-2">
+                  <Avatar className="h-8 w-8">
+                    <AvatarImage src="/logo.jpg" alt="Forge.io" />
+                    <AvatarFallback>F</AvatarFallback>
+                  </Avatar>
+                  Forge.io
+                </SheetTitle>
+              </SheetHeader>
+              <div className="flex flex-col gap-6 mt-8">
+                <div className="flex flex-col gap-4">
+                  {navLinksData.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        handleMobileNavClick(link.href)
+                      }}
+                      className="text-lg font-medium text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+                <div className="h-px bg-border" />
+                <div className="flex flex-col gap-4">
+                  <Button variant="outline" className="w-full rounded-full">
+                    Log In
+                  </Button>
+                  <Button className="w-full rounded-full">
+                    Sign Up
+                  </Button>
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
 

@@ -196,7 +196,7 @@ export function HeroSection() {
             transition={{ duration: 1, delay: 0.8 }}
             className="relative lg:pl-4"
           >
-            <div className="relative">
+            <div className="relative scale-[0.65] sm:scale-90 md:scale-100 origin-center -my-20 sm:my-0">
               {/* Title above orbital */}
               <div className="text-center mb-4">
                 <h3 className="font-semibold text-foreground text-lg">Top Freelancers</h3>
